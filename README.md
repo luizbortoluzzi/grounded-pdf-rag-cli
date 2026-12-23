@@ -45,7 +45,7 @@ make chat                     # Run interactive chat
    Copy `.env.example` to `.env` and set:
 
    - `OPENAI_API_KEY` – your OpenAI API key
-   - Database settings (or `DATABASE_URL`) – defaults work with the provided docker-compose
+   - Database settings (or `DATABASE_URL`) – defaults work with the provided docker-compose. If port 5432 is already in use, change `DB_PORT`: docker compose publishes the database on that port
 
 4. **Place `document.pdf` in the project root** (or set `PDF_PATH` in `.env`)
 
@@ -75,13 +75,13 @@ python src/chat.py
 Example interaction:
 
 ```
-Ask your question (or type 'exit' to quit):
+Faça sua pergunta (ou digite 'sair' para encerrar):
 
-QUESTION: What was Company X's revenue?
-ANSWER: Revenue was 10 million dollars.
+PERGUNTA: Qual o faturamento da Empresa SuperTechIABrazil?
+RESPOSTA: O faturamento foi de 10 milhões de reais.
 
-QUESTION: How many customers do we have in 2024?
-ANSWER: I don't have the necessary information to answer your question.
+PERGUNTA: Quantos clientes temos em 2024?
+RESPOSTA: Não tenho informações necessárias para responder sua pergunta.
 ```
 
 ## Development
@@ -130,8 +130,11 @@ make clean          # Remove cache artifacts
     ├── exceptions.py  # Custom exceptions
     └── health.py      # Health check script
 tests/
+    ├── test_chat.py
     ├── test_config.py
+    ├── test_ingest.py
     ├── test_prompts.py
+    ├── test_search.py
     ├── test_utils.py
     └── test_exceptions.py
 ```

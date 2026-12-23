@@ -1,5 +1,7 @@
 # Core dependencies - use pip-compile to generate requirements.txt
 # Run: pip-compile requirements.in -o requirements.txt
+# numpy is pinned by hand per Python version in requirements.txt: 2.2.x is the last
+# to support 3.10, and 2.3.x the first with wheels for 3.14.
 langchain>=0.3.0
 langchain-openai>=0.3.0
 langchain-community>=0.3.0

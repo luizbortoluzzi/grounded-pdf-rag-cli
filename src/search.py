@@ -90,5 +90,5 @@ def search_prompt(
         get_chat_model()
         return _answer_question
     except Exception as e:
-        logger.debug("Search initialization failed: %s", e)
+        logger.error("%s", e)
         return None

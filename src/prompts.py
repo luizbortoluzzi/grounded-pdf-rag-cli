@@ -3,24 +3,35 @@ Prompt templates for grounded question answering.
 """
 
 # Fallback answer when context does not contain relevant information
-FALLBACK_ANSWER = "I don't have the necessary information to answer your question."
+FALLBACK_ANSWER = "Não tenho informações necessárias para responder sua pergunta."
 
+# Prompt text required by the assignment
 GROUNDED_QA_TEMPLATE = """
-CONTEXT:
-{{context}}
+CONTEXTO:
+{context}
 
-RULES:
-- Answer ONLY based on the CONTEXT above.
-- If the information is not explicitly in the CONTEXT, respond exactly:
-  "{fallback}"
-- Never invent or use external knowledge.
-- Never produce opinions or interpretations beyond what is written.
+REGRAS:
+- Responda somente com base no CONTEXTO.
+- Se a informação não estiver explicitamente no CONTEXTO, responda:
+  "Não tenho informações necessárias para responder sua pergunta."
+- Nunca invente ou use conhecimento externo.
+- Nunca produza opiniões ou interpretações além do que está escrito.
 
-QUESTION:
-{{question}}
+EXEMPLOS DE PERGUNTAS FORA DO CONTEXTO:
+Pergunta: "Qual é a capital da França?"
+Resposta: "Não tenho informações necessárias para responder sua pergunta."
 
-ANSWER:
-""".format(fallback=FALLBACK_ANSWER)
+Pergunta: "Quantos clientes temos em 2024?"
+Resposta: "Não tenho informações necessárias para responder sua pergunta."
+
+Pergunta: "Você acha isso bom ou ruim?"
+Resposta: "Não tenho informações necessárias para responder sua pergunta."
+
+PERGUNTA DO USUÁRIO:
+{question}
+
+RESPONDA A "PERGUNTA DO USUÁRIO"
+"""
 
 
 def get_grounded_qa_prompt(context: str, question: str) -> str:

@@ -54,3 +54,4 @@ docker-down:
 
 lock:
 	pip-compile requirements.in -o requirements.txt
+	@echo "Re-add the per-Python numpy pins (see requirements.in)"

@@ -40,7 +40,8 @@ def main() -> None:
     )
     args, _ = parser.parse_known_args()
 
-    log_level = logging.DEBUG if args.verbose else logging.INFO
+    # Keep library logs (e.g. HTTP requests) out of the conversation
+    log_level = logging.DEBUG if args.verbose else logging.WARNING
     logging.basicConfig(
         level=log_level,
         format="%(message)s" if not args.verbose else "%(levelname)s: %(message)s",
@@ -50,37 +51,40 @@ def main() -> None:
     answer_fn = search_prompt()
 
     if not answer_fn:
-        logger.error("Could not start the chat. Check OPENAI_API_KEY and database connection.")
-        return
+        logger.error(
+            "Não foi possível iniciar o chat. "
+            "Verifique a OPENAI_API_KEY e a conexão com o banco de dados."
+        )
+        sys.exit(1)
 
     stream = not args.no_stream
-    print("Ask your question (or type 'exit' to quit):\n")
+    print("Faça sua pergunta (ou digite 'sair' para encerrar):\n")
 
     while True:
         try:
-            question = input("QUESTION: ").strip()
+            question = input("PERGUNTA: ").strip()
         except (EOFError, KeyboardInterrupt):
-            print("\nExiting.")
+            print("\nEncerrando.")
             break
 
         if not question:
             continue
-        if question.lower() in ("exit", "quit", "q"):
-            print("Exiting.")
+        if question.lower() in ("sair", "exit", "quit", "q"):
+            print("Encerrando.")
             break
 
         try:
             result = answer_fn(question, stream=stream)
             if stream and hasattr(result, "__iter__") and not isinstance(result, str):
-                print("ANSWER: ", end="", flush=True)
+                print("RESPOSTA: ", end="", flush=True)
                 for chunk in result:
                     print(chunk, end="", flush=True)
                 print("\n")
             else:
-                print(f"ANSWER: {result}\n")
+                print(f"RESPOSTA: {result}\n")
         except Exception as e:
-            logger.exception("Error processing question")
-            print(f"Error: {e}\n")
+            logger.debug("Error processing question", exc_info=True)
+            print(f"\nErro ao processar a pergunta: {e}\n")
 
 
 if __name__ == "__main__":

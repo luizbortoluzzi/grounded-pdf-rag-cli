@@ -5,7 +5,7 @@ from prompts import FALLBACK_ANSWER, get_grounded_qa_prompt
 
 def test_fallback_answer_matches_expected_text() -> None:
     """Fallback answer is the expected default when context is insufficient."""
-    assert FALLBACK_ANSWER == "I don't have the necessary information to answer your question."
+    assert FALLBACK_ANSWER == "Não tenho informações necessárias para responder sua pergunta."
 
 
 def test_get_grounded_qa_prompt_includes_context() -> None:
@@ -27,8 +27,9 @@ def test_get_grounded_qa_prompt_includes_fallback() -> None:
 
 
 def test_get_grounded_qa_prompt_has_expected_structure() -> None:
-    """Prompt has CONTEXT, RULES, QUESTION sections."""
+    """Prompt has the sections required by the assignment."""
     prompt = get_grounded_qa_prompt("ctx", "q")
-    assert "CONTEXT:" in prompt
-    assert "RULES" in prompt
-    assert "QUESTION:" in prompt
+    assert "CONTEXTO:" in prompt
+    assert "REGRAS:" in prompt
+    assert "EXEMPLOS DE PERGUNTAS FORA DO CONTEXTO:" in prompt
+    assert "PERGUNTA DO USUÁRIO:" in prompt

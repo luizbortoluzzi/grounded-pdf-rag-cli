@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Prompt, fallback answer and chat interface in Portuguese, as required by the assignment
+- Chat hides library logs unless `--verbose` is set, and exits with code 1 when it cannot start
+- `docker-compose.yml` publishes the database on `DB_PORT` and no longer fixes the container name
+
+### Added
+
+- Tests for ingestion, search and chat
+
+### Fixed
+
+- Installation on Python 3.13+ (numpy pin without prebuilt wheels)
+
 ## [1.0.0] - 2025-03-23
 
 ### Added

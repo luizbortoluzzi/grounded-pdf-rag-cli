@@ -115,7 +115,8 @@ multidict==6.7.1
     #   yarl
 mypy-extensions==1.1.0
     # via typing-inspect
-numpy==2.2.6
+numpy==2.2.6 ; python_version < "3.11"
+numpy==2.3.5 ; python_version >= "3.11"
     # via
     #   langchain-community
     #   langchain-postgres
